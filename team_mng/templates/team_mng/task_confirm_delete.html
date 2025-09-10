@@ -1,0 +1,21 @@
+{% extends 'team_mng/_base.html '%}
+
+{% block content %}
+    <h1 class=text-2xl>Are you sure you want to delete this Task?</h1>
+    <ul>
+        <li>{{task.name}}</li>
+        <li>
+            {%if task.done%}
+            Completed Task
+            {%else%}
+            Incompleted Task
+            {%endif%}
+        </li>
+        <li>TBD by: {{task.profile}}</li>
+    </ul>
+    <hr class="my-8">
+    <form method="POST">
+        {% csrf_token %}
+        <input class="px-5 py-2 rounded bg-red-200 hover:cursor-pointer hover:bg-red-300" type="submit" value="Delete">
+    </form>
+{% endblock content %}

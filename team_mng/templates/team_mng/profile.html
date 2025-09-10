@@ -1,0 +1,38 @@
+{% extends 'team_mng/_base.html' %}
+
+{% block content %}
+<h1 class="text-4xl text-center mb-10">{{profile.name}}'s tasks</h1>
+<div class="w-full mx-auto overflow-auto">
+    <table class="table-auto w-full text-left whitespace-no-wrap">
+        <thead>
+            <tr>
+                <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100 rounded-tl rounded-bl">Task</th>
+                <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">Description</th>
+                <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">Complete</th>
+                <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">Edit</th>
+                <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">Delete</th> 
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td class="px-4 py-3">{{task.name}}</td>
+                <td class="px-4 py-3">
+                   {{task.description}}
+                </td>
+                <td class="px-4 py-3">
+                    {%if task.done%}
+                    Completed
+                    {%else%}
+                    In Progress
+                    {%endif%}
+                </td>
+
+                <td class="px-4 py-3 underline text-blue-600"><a href="{% url 'task-update' task.id %}">Edit</a></td>
+                <td class="px-4 py-3 underline text-red-600"><a href="{% url 'task-delete' task.id %}">Delete</a></td>
+            </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock content %}
